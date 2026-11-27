@@ -58,6 +58,7 @@
 
       <ul class="nav-links" id="nav-links">
         <li><a href="#about">About</a></li>
+        <li><a href="#interests">Interests</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -175,11 +176,73 @@
       </div>
     </section>
 
+    <!-- ================= INTERESTS ================= -->
+    <!-- Edit the personal note and the list below with your own interests. -->
+    <section class="section" id="interests">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label"><span>02</span> Interests</p>
+          <h2>Off the <em>clock.</em></h2>
+          <p class="section-sub">
+            The things I care about outside the build — and a little more about me.
+          </p>
+        </div>
+
+        <div class="interests-grid">
+          <div class="interests-copy reveal">
+            <p class="lead">A builder first, but a curious one.</p>
+            <p>
+              When I&rsquo;m not shipping interfaces, I&rsquo;m collecting
+              references — typefaces, album art, film frames, the way a city
+              sounds at night. I like work that feels quiet, deliberate and a
+              little human.
+            </p>
+            <p>
+              I&rsquo;m drawn to the overlap between design, code and sound:
+              places where craft matters more than noise. Long conversations,
+              slow mornings and a good playlist are part of the process.
+            </p>
+          </div>
+
+          <ul class="interest-list reveal" style="--d: .06s" aria-label="Interests">
+            <li>
+              <span class="interest-index" aria-hidden="true">01</span>
+              <div>
+                <h3>Design &amp; typography</h3>
+                <p>Editorial layouts, type pairings and interfaces that get out of the way.</p>
+              </div>
+            </li>
+            <li>
+              <span class="interest-index" aria-hidden="true">02</span>
+              <div>
+                <h3>Code &amp; tools</h3>
+                <p>Small experiments, local models and building things to understand them.</p>
+              </div>
+            </li>
+            <li>
+              <span class="interest-index" aria-hidden="true">03</span>
+              <div>
+                <h3>Music &amp; sound</h3>
+                <p>Late-night playlists, ambient textures and how sound changes a space.</p>
+              </div>
+            </li>
+            <li>
+              <span class="interest-index" aria-hidden="true">04</span>
+              <div>
+                <h3>Film &amp; photography</h3>
+                <p>Frames, grain and stories told with restraint.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= WORK ================= -->
     <section class="section" id="work">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-label"><span>02</span> Selected work</p>
+          <p class="section-label"><span>03</span> Selected work</p>
           <h2>Things I&rsquo;ve <em>made.</em></h2>
           <p class="section-sub">A small table of projects, experiments, and quiet ideas.</p>
         </div>
@@ -292,7 +355,7 @@
       <div class="container">
         <div class="contact-panel glass reveal" data-sheen>
           <div class="contact-copy">
-            <p class="section-label"><span>03</span> Contact</p>
+            <p class="section-label"><span>04</span> Contact</p>
             <h2>Have an idea?<br /><em>Let&rsquo;s talk.</em></h2>
             <p class="section-sub">
               Tell me what you&rsquo;re dreaming up — a site, a product, or
@@ -301,8 +364,8 @@
             </p>
 
             <div class="email-row">
-              <a href="mailto:hello@shouryasinha.dev">shouryasinha.ai@gmail.com</a>
-              <button class="copy-btn" type="button" data-copy="hello@shouryasinha.dev" aria-label="Copy email address">
+              <a href="mailto:shouryasinha.ai@gmail.com">shouryasinha.ai@gmail.com</a>
+              <button class="copy-btn" type="button" data-copy="shouryasinha.ai@gmail.com" aria-label="Copy email address">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
               </button>
             </div>
@@ -359,10 +422,5 @@
   <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
-  <script>
-  window.addEventListener("load", () => {
-    window.scrollTo(0, 0);
-  });
-  </script>
 </body>
 </html>

@@ -278,10 +278,10 @@ form?.addEventListener('submit', (event) => {
   const message = form.elements.message.value.trim();
 
   const body = `Hi Shourya,\n\n${message}\n\n— ${name}\n${email}`;
-  const mailto = `mailto:hello@shouryasinha.dev?subject=${encodeURIComponent('A project for you')}&body=${encodeURIComponent(body)}`;
+  const mailto = `mailto:shouryasinha.ai@gmail.com?subject=${encodeURIComponent('A project for you')}&body=${encodeURIComponent(body)}`;
 
   formStatus.classList.add('ok');
-  formStatus.textContent = 'Opening your email app… If nothing happens, email hello@shouryasinha.dev directly.';
+  formStatus.textContent = 'Opening your email app… If nothing happens, email shouryasinha.ai@gmail.com directly.';
 
   window.location.href = mailto;
   form.reset();
@@ -317,18 +317,7 @@ if (hero && orbStage && !reduceMotion && finePointer) {
 }
 
 /* ---------------------------------------------------------
-   9. Glass sheen follows the cursor on panels
-   --------------------------------------------------------- */
-document.querySelectorAll('[data-sheen]').forEach((panel) => {
-  panel.addEventListener('pointermove', (event) => {
-    const rect = panel.getBoundingClientRect();
-    panel.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-    panel.style.setProperty('--my', `${event.clientY - rect.top}px`);
-  });
-});
-
-/* ---------------------------------------------------------
-   10. Footer year
+   9. Footer year
    --------------------------------------------------------- */
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
