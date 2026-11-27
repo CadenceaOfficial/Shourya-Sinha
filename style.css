@@ -314,10 +314,11 @@
     color: var(--muted);
   }
   .status-dot {
-    width: 12px; height: 12px;
+    width: 24px; height: 24px;
     border-radius: 50%;
     background: url("https://raw.githubusercontent.com/CadenceaOfficial/Shourya-Sinha/main/Gemini_Generated_Image_4uh5jz4uh5jz4uh5.png") center/cover no-repeat;
     flex: none;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.5);
   }
   .eyebrow-sep { opacity: .45; }
 
