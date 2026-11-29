@@ -8,6 +8,7 @@
   "orientation": "portrait-primary",
   "background_color": "#f5f3ef",
   "theme_color": "#6c5ce7",
+  "scope": "./",
   "icons": [
     {
       "src": "Cadencea Icon.ico",
@@ -26,6 +27,20 @@
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/CadenceaOfficial/Shourya-Sinha/main/Gemini_Generated_Image_4uh5jz4uh5jz4uh5.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Work",
+      "short_name": "Work",
+      "description": "View selected work",
+      "url": "/#work"
     }
   ]
 }
