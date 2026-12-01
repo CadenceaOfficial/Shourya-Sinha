@@ -9,6 +9,9 @@
   --coffee-line: #bd956f;
   --coffee-wash: #f1dfca;
   --coffee-soft: #cfaa86;
+  --coffee-strip: #e7c9a6;
+  --coffee-byline: #76563b;
+  --coffee-brand: #382519;
   --max: 1180px;
   --ease: cubic-bezier(.22, .61, .36, 1);
 }
@@ -84,8 +87,8 @@ h1, h2, h3, p { margin: 0; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, .96);
-  border-bottom: 1px solid rgba(232, 232, 229, .8);
+  background: var(--coffee-strip);
+  border-bottom: 1px solid var(--coffee-line);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -101,14 +104,26 @@ h1, h2, h3, p { margin: 0; }
 
 .brand {
   display: inline-flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 0;
   width: fit-content;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.12rem;
   font-weight: 400;
   letter-spacing: .015em;
+  line-height: 1.05;
   text-decoration: none;
+}
+.brand-name { color: var(--coffee-brand); }
+.brand-byline {
+  margin-top: 3px;
+  color: var(--coffee-byline);
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-size: .58rem;
+  font-weight: 500;
+  letter-spacing: .015em;
+  line-height: 1.2;
 }
 
 .nav-links {
@@ -121,7 +136,7 @@ h1, h2, h3, p { margin: 0; }
   position: relative;
   display: inline-block;
   padding: 8px 0;
-  color: #444441;
+  color: var(--coffee-ink);
   font-size: .82rem;
   font-weight: 500;
   text-decoration: none;
@@ -580,9 +595,9 @@ h1, h2, h3, p { margin: 0; }
     align-items: stretch;
     gap: 2px;
     padding: 9px;
-    border: 1px solid #e8e8e5;
+    border: 1px solid var(--coffee-line);
     border-radius: 16px;
-    background: #fff;
+    background: var(--coffee-wash);
     box-shadow: 0 18px 42px rgba(0, 0, 0, .1);
     opacity: 0;
     pointer-events: none;
@@ -592,7 +607,7 @@ h1, h2, h3, p { margin: 0; }
   }
   .nav-links.open { opacity: 1; pointer-events: auto; transform: none; visibility: visible; }
   .nav-links a { padding: 11px 12px; border-radius: 9px; font-size: .9rem; }
-  .nav-links a:hover { background: #f6f6f4; }
+  .nav-links a:hover { background: var(--coffee-soft); }
   .nav-links a::after { display: none; }
   .nav-actions { gap: 8px; }
   .nav-toggle { display: block; }
