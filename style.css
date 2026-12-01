@@ -928,6 +928,7 @@
   }
 
 
+
 /* ================= MINIMAL PHOTO STACK ================= */
 
 .hero-visual {
@@ -937,15 +938,37 @@
   min-width: 0;
 }
 
+/* Subtle grid background */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: .55;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, #000 25%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, #000 25%, transparent 100%);
+}
+
+/* Photo stack — overlapping by default, side-by-side on hover/tap */
 .photo-stack {
   position: relative;
   width: 100%;
-  max-width: 460px;
+  max-width: 480px;
   height: 520px;
   margin: auto;
 }
 
-/* Cards — clean, flat, no rotation */
+.photo-stack:hover,
+.photo-stack.expand {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
 .photo-card {
   position: absolute;
   width: 100%;
@@ -957,7 +980,7 @@
   border: 1px solid var(--surface-border);
   background: var(--surface);
   box-shadow: var(--shadow);
-  transition: transform .35s var(--ease), box-shadow .35s var(--ease), opacity .35s var(--ease);
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease), opacity .4s var(--ease);
   will-change: transform;
 }
 
@@ -969,12 +992,13 @@
   border-radius: var(--radius);
 }
 
-/* Flat offset stack — no rotation, no pop */
+/* Default overlapping stack */
 .card-back {
   top: 28px;
   left: 28px;
   z-index: 1;
   opacity: .9;
+  transform: rotate(0);
 }
 
 .card-middle {
@@ -982,6 +1006,7 @@
   left: 14px;
   z-index: 2;
   opacity: .95;
+  transform: rotate(0);
 }
 
 .card-front {
@@ -991,10 +1016,18 @@
   box-shadow: var(--shadow);
 }
 
-.photo-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, .08);
-  z-index: 10;
+/* On hover / tap: spread the three photos side by side in a line */
+.photo-stack:hover .photo-card,
+.photo-stack.expand .photo-card {
+  position: relative;
+  width: auto;
+  flex: 1 1 0;
+  max-width: none;
+  max-height: none;
+  height: auto;
+  transform: none !important;
+  opacity: 1 !important;
+  box-shadow: var(--shadow);
 }
 
 /* Caption */

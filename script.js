@@ -321,3 +321,13 @@ if (hero && orbStage && !reduceMotion && finePointer) {
    --------------------------------------------------------- */
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+/* ---------------------------------------------------------
+   10. Photo stack — expand side-by-side on tap (mobile)
+   --------------------------------------------------------- */
+const photoStack = document.querySelector('.photo-stack');
+if (photoStack) {
+  photoStack.addEventListener('click', () => {
+    photoStack.classList.toggle('expand');
+  });
+}
