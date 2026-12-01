@@ -37,7 +37,38 @@ themeToggle?.addEventListener('click', () => {
 });
 
 /* ---------------------------------------------------------
-   2. Mobile navigation
+   2. Clickable portrait stack
+   --------------------------------------------------------- */
+const photoCards = [...document.querySelectorAll('[data-photo-card]')];
+const photoPositions = ['card-back', 'card-middle', 'card-front'];
+let photoStackOrder = [...photoCards];
+let selectedPhoto = null;
+
+function updatePhotoStack() {
+  photoStackOrder.forEach((card, index) => {
+    card.classList.remove(...photoPositions);
+    card.classList.add(photoPositions[index]);
+    const isSelected = card === selectedPhoto;
+    card.classList.toggle('is-picked', isSelected);
+    card.setAttribute('aria-pressed', String(isSelected));
+  });
+}
+
+photoCards.forEach((card) => {
+  card.addEventListener('click', () => {
+    if (card === selectedPhoto) {
+      selectedPhoto = null;
+    } else {
+      photoStackOrder = photoStackOrder.filter((photo) => photo !== card);
+      photoStackOrder.push(card);
+      selectedPhoto = card;
+    }
+    updatePhotoStack();
+  });
+});
+
+/* ---------------------------------------------------------
+   3. Mobile navigation
    --------------------------------------------------------- */
 const navToggle = document.getElementById('nav-toggle');
 const navLinks = document.getElementById('nav-links');
@@ -79,7 +110,7 @@ window.matchMedia('(min-width: 761px)').addEventListener('change', (event) => {
 });
 
 /* ---------------------------------------------------------
-   3. Header state + back to top
+   4. Header state + back to top
    --------------------------------------------------------- */
 const header = document.getElementById('site-header');
 const toTop = document.getElementById('to-top');
@@ -110,7 +141,7 @@ toTop?.addEventListener('click', () => {
 });
 
 /* ---------------------------------------------------------
-   4. Reveal on scroll
+   5. Reveal on scroll
    --------------------------------------------------------- */
 const revealItems = document.querySelectorAll('.reveal');
 
@@ -132,7 +163,7 @@ if ('IntersectionObserver' in window && !reduceMotion) {
 }
 
 /* ---------------------------------------------------------
-   5. Active navigation link
+   6. Active navigation link
    --------------------------------------------------------- */
 const sections = document.querySelectorAll('main section[id]');
 const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
@@ -157,7 +188,7 @@ if ('IntersectionObserver' in window && sections.length) {
 }
 
 /* ---------------------------------------------------------
-   6. Toast + copy email
+   7. Toast + copy email
    --------------------------------------------------------- */
 const toast = document.getElementById('toast');
 let toastTimer;
@@ -207,7 +238,7 @@ document.querySelectorAll('[data-copy]').forEach((button) => {
 });
 
 /* ---------------------------------------------------------
-   7. Contact form
+   8. Contact form
    The site is static, so submitting opens the visitor's email
    client with the message pre-filled. Swap this for a fetch()
    call to Formspree / your API when you have a backend.
@@ -288,7 +319,7 @@ form?.addEventListener('submit', (event) => {
 });
 
 /* ---------------------------------------------------------
-   8. Subtle orb parallax
+   9. Subtle orb parallax
    --------------------------------------------------------- */
 const hero = document.getElementById('home');
 const orbStage = document.getElementById('orb-stage');
@@ -317,13 +348,13 @@ if (hero && orbStage && !reduceMotion && finePointer) {
 }
 
 /* ---------------------------------------------------------
-   9. Footer year
+   10. Footer year
    --------------------------------------------------------- */
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
 /* ---------------------------------------------------------
-   10. Live watery background — blobs + spotlight follow cursor
+   11. Live watery background — blobs + spotlight follow cursor
    --------------------------------------------------------- */
 document.addEventListener('mousemove', (event) => {
   const x = (event.clientX / Math.max(window.innerWidth, 1)) * 100;
