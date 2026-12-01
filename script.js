@@ -325,7 +325,6 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 /* ---------------------------------------------------------
    10. Live watery background — blobs + spotlight follow cursor
    --------------------------------------------------------- */
-const root = document.documentElement;
 document.addEventListener('mousemove', (event) => {
   const x = (event.clientX / Math.max(window.innerWidth, 1)) * 100;
   const y = (event.clientY / Math.max(window.innerHeight, 1)) * 100;
