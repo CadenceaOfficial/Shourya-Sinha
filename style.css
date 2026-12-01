@@ -39,6 +39,8 @@
     --header-h: 74px;
     --ease: cubic-bezier(.22, .61, .36, 1);
     --radius: 10px;
+    --mx: 50%;
+    --my: 50%;
   }
 
   [data-theme="dark"] {
@@ -65,6 +67,47 @@
     --shadow: 0 1px 3px rgba(0, 0, 0, .4);
     --shadow-soft: 0 1px 2px rgba(0, 0, 0, .5);
   }
+
+  /* ---------- Dark theme: blue header block ---------- */
+  [data-theme="dark"] .nav {
+    background: var(--accent);
+    border-color: rgba(255, 255, 255, .25);
+    box-shadow: var(--shadow);
+  }
+  [data-theme="dark"] .nav .brand { color: #0b0b10; }
+  [data-theme="dark"] .nav .brand em { color: #0b0b10; }
+  [data-theme="dark"] .nav-links a { color: #0b0b10; }
+  [data-theme="dark"] .nav-links a:hover { background: rgba(11, 11, 16, .15); }
+  [data-theme="dark"] .icon-btn { color: #0b0b10; border-color: rgba(255, 255, 255, .3); }
+  [data-theme="dark"] .icon-btn:hover { background: rgba(255, 255, 255, .2); }
+
+  /* ---------- Dark theme: blue work table ---------- */
+  [data-theme="dark"] .work-panel {
+    background: var(--accent);
+    border-color: transparent;
+  }
+  [data-theme="dark"] .work-table th,
+  [data-theme="dark"] .work-table td {
+    border-color: rgba(255, 255, 255, .14);
+    color: #0b0b10;
+  }
+  [data-theme="dark"] .project-cell a { color: #0b0b10; }
+  [data-theme="dark"] .work-table tbody tr:hover { background: rgba(11, 11, 16, .14); }
+  [data-theme="dark"] .row-arrow {
+    border-color: rgba(255, 255, 255, .3);
+    color: #0b0b10;
+    background: rgba(255, 255, 255, .7);
+  }
+
+  /* ---------- Dark theme: gray contact box ---------- */
+  [data-theme="dark"] .contact-panel {
+    background: #1a1a21;
+    border-color: rgba(255, 255, 255, .14);
+  }
+  [data-theme="dark"] .contact-panel h2,
+  [data-theme="dark"] .contact-panel .section-sub,
+  [data-theme="dark"] .contact-panel p { color: #f4f2f7; }
+  [data-theme="dark"] .contact-panel .section-label { color: #95BDD7; }
 
   :root { color-scheme: light; }
 
@@ -938,7 +981,8 @@
   min-width: 0;
 }
 
-/* Watery background — soft animated blobs */
+
+/* Live watery background — blobs and spotlight follow the cursor */
 .aurora {
   position: fixed;
   inset: 0;
@@ -951,19 +995,33 @@
   position: absolute;
   border-radius: 50%;
   filter: blur(64px);
-  opacity: .42;
-  animation: drift 12s ease-in-out infinite alternate;
-}
-.blob-1 { width: 420px; height: 420px; background: #B4E1EB; top: 8%; left: 6%; }
-.blob-2 { width: 360px; height: 360px; background: #95BDD7; bottom: 12%; right: 8%; animation-delay: -3s; animation-duration: 14s; }
-.blob-3 { width: 320px; height: 320px; background: #78A4CB; top: 35%; left: 62%; animation-delay: -6s; animation-duration: 11s; }
-.blob-4 { width: 460px; height: 460px; background: #B4E1EB; bottom: 18%; left: 14%; animation-delay: -9s; animation-duration: 15s; }
-
-@keyframes drift {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(50px, -40px) scale(1.08); }
+  opacity: .45;
+  transition: transform .2s ease-out;
 }
 
+/* Coloured watery blobs that drift slightly with the cursor */
+.blob-1 { width: 420px; height: 420px; background: #B4E1EB; top: 8%; left: 6%; transform: translate(calc((var(--mx) - 50%) * 0.06), calc((var(--my) - 50%) * 0.06)); }
+.blob-2 { width: 360px; height: 360px; background: #95BDD7; bottom: 12%; right: 8%; transform: translate(calc((var(--mx) - 50%) * 0.1), calc((var(--my) - 50%) * 0.1)); }
+.blob-3 { width: 320px; height: 320px; background: #78A4CB; top: 35%; left: 62%; transform: translate(calc((var(--mx) - 50%) * 0.04), calc((var(--my) - 50%) * 0.04)); }
+.blob-4 { width: 460px; height: 460px; background: #B4E1EB; bottom: 18%; left: 14%; transform: translate(calc((var(--mx) - 50%) * 0.08), calc((var(--my) - 50%) * 0.08)); }
+
+/* Large soft spotlight that follows the cursor over empty space */
+.blob-spot {
+  width: 1100px; height: 1100px;
+  border-radius: 50%;
+  filter: blur(96px);
+  background: rgba(255, 255, 255, .5);
+  opacity: .16;
+  position: absolute;
+  transform: translate(calc((var(--mx) - 50%) * 0.12), calc((var(--my) - 50%) * 0.12));
+  transition: transform .2s ease-out;
+}
+[data-theme="dark"] .blob-spot {
+  background: rgba(120, 164, 203, .35);
+  opacity: .12;
+}
+
+/* Photo stack — overlapping by default, pops up on hover / tap */
 /* Photo stack — overlapping by default, pops up on hover / tap */
 .photo-stack {
   position: relative;
@@ -1052,5 +1110,7 @@
   .photo-card {
     transition: none;
   }
-  .blob { animation: none; }
+  .blob, .blob-spot {
+    transition: none;
+  }
 }
