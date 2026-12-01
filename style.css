@@ -5,6 +5,10 @@
   --muted: #686865;
   --line: #e8e8e5;
   --soft: #f6f6f4;
+  --coffee-ink: #62422b;
+  --coffee-line: #d7b89b;
+  --coffee-wash: #f4e8dc;
+  --coffee-soft: #e5cdb3;
   --max: 1180px;
   --ease: cubic-bezier(.22, .61, .36, 1);
 }
@@ -276,9 +280,10 @@ h1, h2, h3, p { margin: 0; }
   width: 23px;
   height: 23px;
   place-items: center;
-  border: 1px solid #d8d8d5;
+  border: 1px solid var(--coffee-line);
   border-radius: 50%;
-  color: #333;
+  background: var(--coffee-wash);
+  color: var(--coffee-ink);
   font-size: .58rem;
   letter-spacing: 0;
 }
@@ -322,14 +327,14 @@ h1, h2, h3, p { margin: 0; }
 }
 .interest-tags li {
   padding: 6px 11px;
-  border: 1px solid #e8e8e5;
+  border: 1px solid var(--coffee-line);
   border-radius: 999px;
-  background: #fafaf9;
-  color: #444441;
+  background: var(--coffee-wash);
+  color: var(--coffee-ink);
   font-size: .72rem;
   transition: background-color .2s var(--ease), transform .2s var(--ease);
 }
-.interest-tags li:hover { background: #f0f0ed; transform: translateY(-2px); }
+.interest-tags li:hover { background: var(--coffee-soft); transform: translateY(-2px); }
 
 /* Interests */
 .section-heading { max-width: 700px; margin: 0 auto 38px; text-align: center; }
@@ -348,7 +353,8 @@ h1, h2, h3, p { margin: 0; }
   border-bottom: 1px solid var(--line);
   transition: background-color .25s var(--ease);
 }
-.interest-item:hover { background: #fafaf9; }
+.interest-item:nth-child(even) { background: var(--coffee-wash); }
+.interest-item:hover { background: var(--coffee-soft); }
 .interest-index { color: #8a8a85; font-size: .68rem; font-variant-numeric: tabular-nums; }
 .interest-item h3 {
   margin-top: 9px;
@@ -362,7 +368,7 @@ h1, h2, h3, p { margin: 0; }
 .work-section { padding-bottom: clamp(74px, 9vw, 112px); }
 .work-panel {
   overflow: hidden;
-  border: 1px solid #e6e6e3;
+  border: 1px solid var(--coffee-line);
   border-radius: 16px;
   background: #fff;
   box-shadow: 0 10px 35px rgba(24, 24, 20, .035);
@@ -370,9 +376,9 @@ h1, h2, h3, p { margin: 0; }
 .work-table { width: 100%; border-collapse: collapse; text-align: left; }
 .work-table th {
   padding: 15px 20px;
-  border-bottom: 1px solid #e8e8e5;
-  background: #fafaf9;
-  color: #70706c;
+  border-bottom: 1px solid var(--coffee-line);
+  background: var(--coffee-soft);
+  color: var(--coffee-ink);
   font-size: .64rem;
   font-weight: 600;
   letter-spacing: .1em;
@@ -384,14 +390,15 @@ h1, h2, h3, p { margin: 0; }
 .work-table th:nth-child(4) { width: 12%; }
 .work-table td {
   padding: 17px 20px;
-  border-bottom: 1px solid #ededeb;
+  border-bottom: 1px solid var(--coffee-line);
   color: #666662;
   font-size: .86rem;
   vertical-align: middle;
   transition: color .2s var(--ease), background-color .2s var(--ease);
 }
+.work-table tbody tr:nth-child(even) { background: var(--coffee-wash); }
 .work-table tbody tr:last-child td { border-bottom: 0; }
-.work-table tbody tr:hover td { background: #fafaf8; color: #2b2b28; }
+.work-table tbody tr:hover td { background: var(--coffee-soft); color: var(--coffee-ink); }
 .project-cell { display: flex; align-items: center; gap: 10px; }
 .project-cell a,
 .project-name {
@@ -457,9 +464,9 @@ h1, h2, h3, p { margin: 0; }
   min-height: 70px;
   margin-top: 31px;
   padding: 10px 13px;
-  border: 1px solid #e7e7e4;
+  border: 1px solid var(--coffee-line);
   border-radius: 14px;
-  background: #fff;
+  background: var(--coffee-wash);
   text-align: left;
 }
 .user-mark {
@@ -469,8 +476,8 @@ h1, h2, h3, p { margin: 0; }
   flex: none;
   place-items: center;
   border-radius: 50%;
-  background: #f0f0ed;
-  color: #252522;
+  background: var(--coffee-soft);
+  color: var(--coffee-ink);
   font-family: Georgia, serif;
   font-size: .83rem;
 }
@@ -607,7 +614,7 @@ h1, h2, h3, p { margin: 0; }
   .work-table tr,
   .work-table td { display: block; width: 100%; }
   .work-table thead { display: none; }
-  .work-table tbody tr { position: relative; padding: 15px 17px; border-bottom: 1px solid #e8e8e5; }
+  .work-table tbody tr { position: relative; padding: 15px 17px; border-bottom: 1px solid var(--coffee-line); }
   .work-table tbody tr:last-child { border-bottom: 0; }
   .work-table td { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 4px 0; border: 0; font-size: .78rem; }
   .work-table td[data-label]::before { color: #858580; content: attr(data-label); font-size: .62rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
