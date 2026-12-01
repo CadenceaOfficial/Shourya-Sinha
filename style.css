@@ -9,11 +9,11 @@
     --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
     /* Light theme palette:
-       #F9E8A2  cream  (background)
-       #B4E1EB  sky   (muted / status)
+       #f8f4ec  warm off-white (background)
        #95BDD7  steel (muted text)
-       #78A4CB  blue  (primary accent) */
-    --bg: #F9E8A2;
+       #B4E1EB  sky (watery blobs)
+       #78A4CB  blue (primary accent) */
+    --bg: #f8f4ec;
     --ink: #141414;
     --muted: #95BDD7;
     --line: rgba(120, 164, 203, .14);
@@ -938,22 +938,33 @@
   min-width: 0;
 }
 
-/* Subtle grid background */
+/* Watery background — soft animated blobs */
 .aurora {
   position: fixed;
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  opacity: .55;
-  background-image:
-    linear-gradient(to right, var(--line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, #000 25%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, #000 25%, transparent 100%);
+  overflow: hidden;
 }
 
-/* Photo stack — overlapping by default, side-by-side on hover/tap */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(64px);
+  opacity: .42;
+  animation: drift 12s ease-in-out infinite alternate;
+}
+.blob-1 { width: 420px; height: 420px; background: #B4E1EB; top: 8%; left: 6%; }
+.blob-2 { width: 360px; height: 360px; background: #95BDD7; bottom: 12%; right: 8%; animation-delay: -3s; animation-duration: 14s; }
+.blob-3 { width: 320px; height: 320px; background: #78A4CB; top: 35%; left: 62%; animation-delay: -6s; animation-duration: 11s; }
+.blob-4 { width: 460px; height: 460px; background: #B4E1EB; bottom: 18%; left: 14%; animation-delay: -9s; animation-duration: 15s; }
+
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(50px, -40px) scale(1.08); }
+}
+
+/* Photo stack — overlapping by default, pops up on hover / tap */
 .photo-stack {
   position: relative;
   width: 100%;
@@ -962,13 +973,7 @@
   margin: auto;
 }
 
-.photo-stack:hover,
-.photo-stack.expand {
-  display: flex;
-  gap: 10px;
-  align-items: stretch;
-}
-
+/* Cards — bordered, flat stack */
 .photo-card {
   position: absolute;
   width: 100%;
@@ -977,10 +982,10 @@
   max-height: 420px;
   overflow: hidden;
   border-radius: var(--radius);
-  border: 1px solid var(--surface-border);
+  border: 1px solid var(--line);
   background: var(--surface);
-  box-shadow: var(--shadow);
-  transition: transform .4s var(--ease), box-shadow .4s var(--ease), opacity .4s var(--ease);
+  box-shadow: var(--shadow-soft);
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease), z-index 0s .45s;
   will-change: transform;
 }
 
@@ -992,23 +997,21 @@
   border-radius: var(--radius);
 }
 
-/* Default overlapping stack */
+/* Default overlapping stack (clean layout, no rotation) */
 .card-back {
   top: 28px;
   left: 28px;
   z-index: 1;
-  opacity: .9;
+  opacity: .92;
   transform: rotate(0);
 }
-
 .card-middle {
   top: 14px;
   left: 14px;
   z-index: 2;
-  opacity: .95;
+  opacity: .96;
   transform: rotate(0);
 }
-
 .card-front {
   top: 0;
   left: 0;
@@ -1016,18 +1019,11 @@
   box-shadow: var(--shadow);
 }
 
-/* On hover / tap: spread the three photos side by side in a line */
-.photo-stack:hover .photo-card,
-.photo-stack.expand .photo-card {
-  position: relative;
-  width: auto;
-  flex: 1 1 0;
-  max-width: none;
-  max-height: none;
-  height: auto;
-  transform: none !important;
-  opacity: 1 !important;
-  box-shadow: var(--shadow);
+/* Pop up on hover / tap */
+.photo-card:hover {
+  transform: translateY(-22px) rotate(0deg) scale(1.04);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, .12);
+  z-index: 20;
 }
 
 /* Caption */
@@ -1056,4 +1052,5 @@
   .photo-card {
     transition: none;
   }
+  .blob { animation: none; }
 }

@@ -17,7 +17,7 @@ function applyTheme(theme) {
   root.setAttribute('data-theme', theme);
 
   if (themeMeta) {
-    themeMeta.setAttribute('content', theme === 'dark' ? '#0b0b10' : '#F9E8A2');
+    themeMeta.setAttribute('content', theme === 'dark' ? '#0b0b10' : '#f8f4ec');
   }
   if (themeToggle) {
     themeToggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
@@ -321,13 +321,3 @@ if (hero && orbStage && !reduceMotion && finePointer) {
    --------------------------------------------------------- */
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-/* ---------------------------------------------------------
-   10. Photo stack — expand side-by-side on tap (mobile)
-   --------------------------------------------------------- */
-const photoStack = document.querySelector('.photo-stack');
-if (photoStack) {
-  photoStack.addEventListener('click', () => {
-    photoStack.classList.toggle('expand');
-  });
-}

@@ -6,7 +6,7 @@
   "display": "standalone",
   "display_override": ["standalone", "window-controls-overlay"],
   "orientation": "portrait-primary",
-  "background_color": "#F9E8A2",
+  "background_color": "#f8f4ec",
   "theme_color": "#78A4CB",
   "scope": "./",
   "icons": [
