@@ -1,37 +1,31 @@
 {
-  "name": "Cadencea",
+  "name": "Cadencea — Thoughtful things, made with care",
   "short_name": "Cadencea",
-  "description": "Shourya Sinha — Vibe Coder",
-  "start_url": "/",
+  "description": "A home for thoughtful digital products and small experiments, made with care by Shourya Sinha.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "window-controls-overlay"],
-  "orientation": "portrait-primary",
-  "background_color": "#f8f4ec",
-  "theme_color": "#78A4CB",
-  "scope": "./",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
-      "src": "Cadencea Icon.ico",
-      "sizes": "64x64 32x32 16x16",
-      "type": "image/x-icon",
-      "purpose": "any"
-    },
-    {
-      "src": "Cadencea Logo.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg",
-      "purpose": "any"
-    },
-    {
-      "src": "https://raw.githubusercontent.com/CadenceaOfficial/Shourya-Sinha/main/Gemini_Generated_Image_4uh5jz4uh5jz4uh5.png",
+      "src": "cadencea-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://raw.githubusercontent.com/CadenceaOfficial/Shourya-Sinha/main/Gemini_Generated_Image_4uh5jz4uh5jz4uh5.png",
+      "src": "cadencea-512.png",
       "sizes": "512x512",
       "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "Cadencea Icon.ico",
+      "sizes": "64x64 32x32 16x16",
+      "type": "image/x-icon",
       "purpose": "any"
     }
   ],
@@ -39,8 +33,14 @@
     {
       "name": "Work",
       "short_name": "Work",
-      "description": "View selected work",
-      "url": "/#work"
+      "description": "View Cadencea projects",
+      "url": "./#work"
+    },
+    {
+      "name": "Contact",
+      "short_name": "Contact",
+      "description": "Contact Shourya Sinha",
+      "url": "./#contact"
     }
   ]
 }
