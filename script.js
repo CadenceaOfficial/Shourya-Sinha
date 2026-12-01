@@ -17,7 +17,7 @@ function applyTheme(theme) {
   root.setAttribute('data-theme', theme);
 
   if (themeMeta) {
-    themeMeta.setAttribute('content', theme === 'dark' ? '#0b0b10' : '#f5f3ef');
+    themeMeta.setAttribute('content', theme === 'dark' ? '#0b0b10' : '#F9E8A2');
   }
   if (themeToggle) {
     themeToggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
