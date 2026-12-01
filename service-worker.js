@@ -5,6 +5,7 @@ const APP_FILES = [
   './style.css',
   './script.js',
   './manifest.json',
+  './cadencea-banner.png',
   './Cadencea%20Icon.ico',
   './Cadencea%20Logo.jpg',
   './cadencea-192.png',
