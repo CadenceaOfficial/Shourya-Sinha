@@ -102,14 +102,48 @@ let installPrompt = null;
 const installButton = document.querySelector('[data-install]');
 const installDialog = document.getElementById('install-dialog');
 const installHelp = document.querySelector('[data-install-help]');
+const installStateKey = 'cadencea-installed';
+const standaloneMode = window.matchMedia('(display-mode: standalone), (display-mode: window-controls-overlay)');
+let installedInThisSession = false;
+
+function isStandaloneApp() {
+  return standaloneMode.matches || window.navigator.standalone === true;
+}
+
+function hasSavedInstallState() {
+  try {
+    return window.localStorage.getItem(installStateKey) === 'true';
+  } catch (error) {
+    return false;
+  }
+}
+
+function updateInstallButton() {
+  if (installButton) installButton.hidden = isStandaloneApp() || installedInThisSession || hasSavedInstallState();
+}
+
+updateInstallButton();
+if (typeof standaloneMode.addEventListener === 'function') {
+  standaloneMode.addEventListener('change', updateInstallButton);
+} else {
+  standaloneMode.addListener?.(updateInstallButton);
+}
 
 window.addEventListener('beforeinstallprompt', (event) => {
   event.preventDefault();
   installPrompt = event;
+  installedInThisSession = false;
+  try {
+    window.localStorage.removeItem(installStateKey);
+  } catch (error) {
+    /* Keep installation available when browser storage is disabled. */
+  }
+  updateInstallButton();
 });
 
 installButton?.addEventListener('click', async () => {
-  if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+  if (isStandaloneApp() || hasSavedInstallState()) {
+    updateInstallButton();
     showToast('Cadencea is already installed on this device');
     return;
   }
@@ -136,7 +170,16 @@ document.querySelectorAll('[data-close-dialog]').forEach((button) => {
 installDialog?.addEventListener('click', (event) => {
   if (event.target === installDialog) installDialog.close();
 });
-window.addEventListener('appinstalled', () => showToast('Cadencea is ready to use offline'));
+window.addEventListener('appinstalled', () => {
+  installedInThisSession = true;
+  try {
+    window.localStorage.setItem(installStateKey, 'true');
+  } catch (error) {
+    /* Standalone mode detection still hides the button in the installed app. */
+  }
+  updateInstallButton();
+  showToast('Cadencea is ready to use offline');
+});
 
 if ('serviceWorker' in navigator && window.isSecureContext) {
   window.addEventListener('load', () => {

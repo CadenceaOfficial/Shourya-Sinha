@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cadencea-web-v3';
+const CACHE_NAME = 'cadencea-web-v4';
 const APP_FILES = [
   './',
   './index.html',
@@ -6,8 +6,8 @@ const APP_FILES = [
   './script.js',
   './manifest.json',
   './cadencea-banner.png',
-  './Cadencea%20Icon.ico',
-  './Cadencea%20Logo.jpg',
+  './cadencea-32.png',
+  './cadencea-180.png',
   './cadencea-192.png',
   './cadencea-512.png'
 ];
