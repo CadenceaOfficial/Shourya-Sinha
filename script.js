@@ -1,5 +1,8 @@
 'use strict';
 
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+const prefersReducedMotion = () => reducedMotionQuery.matches;
+
 /* Mobile navigation */
 const navToggle = document.getElementById('nav-toggle');
 const navLinks = document.getElementById('nav-links');
@@ -23,17 +26,49 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') closeNav();
 });
 document.addEventListener('click', (event) => {
-  if (navLinks?.classList.contains('open') && !navLinks.contains(event.target) && !navToggle?.contains(event.target)) closeNav();
+  if (navLinks?.classList.contains('open') && !navLinks.contains(event.target) && !navToggle?.contains(event.target)) {
+    closeNav();
+  }
 });
 window.matchMedia('(min-width: 851px)').addEventListener('change', (event) => {
   if (event.matches) closeNav();
 });
 
-/* Active section indicator and gentle entrance motion */
-const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+/* GPU-composited sliding indicator for primary nav */
+const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+const navIndicator = document.querySelector('.nav-indicator');
 const sections = document.querySelectorAll('main section[id]');
+
+function positionIndicator(indicator, target) {
+  if (!indicator) return;
+  if (!target) {
+    indicator.classList.remove('is-visible');
+    return;
+  }
+  const x = target.offsetLeft;
+  const w = target.offsetWidth;
+  indicator.style.transform = `translateX(${x}px) scaleX(${w})`;
+  indicator.classList.add('is-visible');
+}
+
+function getActiveAnchor() {
+  return navAnchors.find((link) => link.classList.contains('is-active')) || null;
+}
+
 function setActiveLink(id) {
-  navAnchors.forEach((link) => link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`));
+  navAnchors.forEach((link) => {
+    link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
+  });
+  positionIndicator(navIndicator, getActiveAnchor());
+}
+
+if (navLinks && navIndicator) {
+  navAnchors.forEach((link) => {
+    link.addEventListener('mouseenter', () => positionIndicator(navIndicator, link));
+    link.addEventListener('focus', () => positionIndicator(navIndicator, link));
+  });
+  navLinks.addEventListener('mouseleave', () => positionIndicator(navIndicator, getActiveAnchor()));
+  window.addEventListener('resize', () => positionIndicator(navIndicator, getActiveAnchor()), { passive: true });
 }
 
 if ('IntersectionObserver' in window && sections.length) {
@@ -43,18 +78,125 @@ if ('IntersectionObserver' in window && sections.length) {
     });
   }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
   sections.forEach((section) => sectionObserver.observe(section));
+}
 
-  const revealItems = document.querySelectorAll('.section-heading, .about-grid, .interest-item, .work-panel, .contact-panel');
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
+/* One-time scroll reveals */
+const revealItems = document.querySelectorAll('.reveal');
+if (revealItems.length) {
+  if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+    revealItems.forEach((item) => item.classList.add('visible'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    revealItems.forEach((item) => revealObserver.observe(item));
+  }
+}
+
+/* Cadei interactive mode preview */
+const modeData = {
+  writing: {
+    user: 'I want my portfolio to feel calmer. Where should I start?',
+    intro: 'Start with hierarchy before decoration. Three changes make the biggest difference:',
+    items: [
+      'One clear statement at the top',
+      'Generous spacing between sections',
+      'A single, obvious primary action'
+    ],
+    followup: 'That gives me a clear starting point.'
+  },
+  coding: {
+    user: 'Why is this sticky header flickering when scrolling on mobile?',
+    intro: 'Check for non-composited animations or nested overflow containers. Usually it comes down to:',
+    items: [
+      'Animating top/left/height instead of transform',
+      'overflow-x: hidden on html instead of body',
+      'Missing will-change or heavy blur over large areas'
+    ],
+    followup: 'Switched to transform and it is smooth now.'
+  },
+  reasoning: {
+    user: 'Should we store guest chats locally or clear them on refresh?',
+    intro: 'Weigh predictability against convenience. Clearing on refresh is better when:',
+    items: [
+      'Users expect guest sessions to leave no trace',
+      'Shared devices might expose prior prompts',
+      'Signed-in accounts already handle synced history'
+    ],
+    followup: 'Makes sense — keep guest mode temporary.'
+  }
+};
+
+const modeTabs = Array.from(document.querySelectorAll('[data-mode]'));
+const tabIndicator = document.querySelector('.cadei-tab-indicator');
+const previewThread = document.querySelector('[data-preview-thread]');
+const previewUser = document.querySelector('[data-preview-user]');
+const previewIntro = document.querySelector('[data-preview-reply-intro]');
+const previewList = document.querySelector('[data-preview-list]');
+const previewFollowup = document.querySelector('[data-preview-followup]');
+
+function updateTabIndicator() {
+  const activeTab = modeTabs.find((tab) => tab.classList.contains('is-active'));
+  if (!tabIndicator || !activeTab) return;
+  tabIndicator.style.transform = `translateX(${activeTab.offsetLeft}px) scaleX(${activeTab.offsetWidth})`;
+}
+
+function applyModeContent(mode) {
+  const data = modeData[mode];
+  if (!data || !previewUser || !previewIntro || !previewList || !previewFollowup) return;
+  previewUser.textContent = data.user;
+  previewIntro.textContent = data.intro;
+  previewList.textContent = '';
+  data.items.forEach((text) => {
+    const li = document.createElement('li');
+    li.textContent = text;
+    previewList.appendChild(li);
+  });
+  previewFollowup.textContent = data.followup;
+}
+
+if (modeTabs.length && previewThread) {
+  updateTabIndicator();
+  window.addEventListener('resize', updateTabIndicator, { passive: true });
+  let swapTimer;
+
+  modeTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+      const mode = tab.getAttribute('data-mode');
+      if (!mode || tab.classList.contains('is-active')) return;
+
+      modeTabs.forEach((btn) => {
+        const isCurrent = btn === tab;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.setAttribute('aria-selected', String(isCurrent));
+      });
+      updateTabIndicator();
+
+      clearTimeout(swapTimer);
+      if (prefersReducedMotion()) {
+        applyModeContent(mode);
+        return;
+      }
+
+      previewThread.classList.add('is-updating');
+      swapTimer = setTimeout(() => {
+        applyModeContent(mode);
+        requestAnimationFrame(() => previewThread.classList.remove('is-updating'));
+      }, 130);
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
-  revealItems.forEach((item) => {
-    item.classList.add('reveal');
-    revealObserver.observe(item);
+
+    tab.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      const delta = event.key === 'ArrowRight' ? 1 : -1;
+      const next = modeTabs[(index + delta + modeTabs.length) % modeTabs.length];
+      next.focus();
+      next.click();
+    });
   });
 }
 
@@ -158,7 +300,7 @@ installButton?.addEventListener('click', async () => {
 
   if (installHelp && /iPhone|iPad|iPod/i.test(navigator.userAgent)) {
     installHelp.textContent = 'On iPhone or iPad, tap Share, then choose “Add to Home Screen” to save Cadencea.';
-  } else {
+  } else if (installHelp) {
     installHelp.textContent = 'Open your browser menu and choose “Install Cadencea” or “Add to Home Screen” to save the site on this device.';
   }
   installDialog?.showModal();

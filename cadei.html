@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Meet Cadei — Cadencea's personal AI assistant for writing, coding, research, and everyday questions. Try it on the web or download the Android app." />
+  <meta name="theme-color" content="#20201f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cadei — Your personal AI assistant" />
+  <meta property="og:description" content="Cadencea's personal AI assistant, on the web and Android." />
+  <meta property="og:url" content="https://cadenceaofficial.github.io/Shourya-Sinha/cadei.html" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Cadei" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Cadei — Personal AI Assistant | Cadencea</title>
+
+  <link rel="canonical" href="https://cadenceaofficial.github.io/Shourya-Sinha/cadei.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="cadencea-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="cadencea-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="cadei.css" />
+
+  <noscript>
+    <style>.reveal, [data-hero-stagger] { opacity: 1 !important; transform: none !important; }</style>
+  </noscript>
+</head>
+<body class="cadei-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Cadei</span>
+        <span class="brand-byline">by Cadencea</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#workflow">Workflow</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li class="nav-indicator" aria-hidden="true"></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a class="button button-secondary cadei-header-button" href="https://github.com/CadenceaOfficial/Cadencea-Artificial-Intelligence/releases/latest/download/Cadei.apk" rel="noreferrer" aria-label="Download for Android (latest Cadei APK)">
+          Android APK
+        </a>
+        <a class="button button-primary cadei-header-button" href="https://cadenceaofficial.github.io/Cadencea-Artificial-Intelligence/" target="_blank" rel="noopener noreferrer">
+          Try Web
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="cadei-hero" aria-labelledby="cadei-title">
+      <div class="container cadei-hero-grid">
+        <div class="cadei-hero-copy">
+          <p class="eyebrow" data-hero-stagger style="--stagger: 0">Cadei &middot; Cadencea AI</p>
+          <h1 id="cadei-title" data-hero-stagger style="--stagger: 1">A focused AI assistant for daily work.</h1>
+          <p class="cadei-lede" data-hero-stagger style="--stagger: 2">Cadei handles writing, coding, structured reasoning, documents, and audio transcription in plain language. Use it directly on the web or on Android.</p>
+          <div class="hero-actions cadei-hero-actions" data-hero-stagger style="--stagger: 3">
+            <a class="button button-primary" href="https://cadenceaofficial.github.io/Cadencea-Artificial-Intelligence/" target="_blank" rel="noopener noreferrer">
+              Try Cadei on Web
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+            </a>
+            <a class="button button-secondary" href="https://github.com/CadenceaOfficial/Cadencea-Artificial-Intelligence/releases/latest/download/Cadei.apk" rel="noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" /></svg>
+              Download for Android
+            </a>
+          </div>
+          <p class="cadei-note" data-hero-stagger style="--stagger: 4">Runs in any modern browser &mdash; no installation required.</p>
+        </div>
+
+        <div class="cadei-preview" data-hero-stagger style="--stagger: 3">
+          <div class="cadei-chat-top">
+            <div class="cadei-chat-identity">
+              <strong>Cadei</strong>
+              <span>Auto select</span>
+            </div>
+            <div class="cadei-mode-tabs" role="tablist" aria-label="Sample task modes">
+              <button class="cadei-mode-tab is-active" type="button" role="tab" aria-selected="true" data-mode="writing">Writing</button>
+              <button class="cadei-mode-tab" type="button" role="tab" aria-selected="false" data-mode="coding">Coding</button>
+              <button class="cadei-mode-tab" type="button" role="tab" aria-selected="false" data-mode="reasoning">Reasoning</button>
+              <span class="cadei-tab-indicator" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="cadei-chat-thread" data-preview-thread aria-live="polite">
+            <p class="cadei-bubble cadei-bubble-user" data-preview-user>I want my portfolio to feel calmer. Where should I start?</p>
+            <div class="cadei-bubble cadei-bubble-ai">
+              <p data-preview-reply-intro>Start with hierarchy before decoration. Three changes make the biggest difference:</p>
+              <ul class="cadei-bubble-list" data-preview-list>
+                <li>One clear statement at the top</li>
+                <li>Generous spacing between sections</li>
+                <li>A single, obvious primary action</li>
+              </ul>
+            </div>
+            <p class="cadei-bubble cadei-bubble-user cadei-bubble-short" data-preview-followup>That gives me a clear starting point.</p>
+          </div>
+
+          <div class="cadei-chat-composer" aria-hidden="true">
+            <span>Ask Cadei anything&hellip;</span>
+            <span class="cadei-send">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6" /></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cadei-strip">
+      <div class="container cadei-strip-inner">
+        <div class="cadei-strip-item reveal" style="--delay: 0ms">
+          <svg class="cadei-strip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z" /></svg>
+          <div class="cadei-strip-copy">
+            <strong>Web app</strong>
+            <span>Open in any modern browser</span>
+          </div>
+        </div>
+        <div class="cadei-strip-item reveal" style="--delay: 50ms">
+          <svg class="cadei-strip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2" /><path d="M11 18h2" /></svg>
+          <div class="cadei-strip-copy">
+            <strong>Android app</strong>
+            <span>Latest official APK, direct</span>
+          </div>
+        </div>
+        <div class="cadei-strip-item reveal" style="--delay: 100ms">
+          <svg class="cadei-strip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+          <div class="cadei-strip-copy">
+            <strong>Synced history</strong>
+            <span>Your chats wherever you sign in</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section cadei-about" id="overview" aria-labelledby="cadei-about-title">
+      <div class="container split-grid">
+        <div class="split-aside reveal">
+          <p class="section-label">01 &mdash; Overview</p>
+          <h2 id="cadei-about-title">One assistant.<br />Adapted to the task.</h2>
+        </div>
+        <div class="section-copy reveal" style="--delay: 50ms">
+          <p class="lead">Cadei is Cadencea&rsquo;s AI assistant, built around a simple premise: tools should stay out of your way.</p>
+          <p>Ask in everyday language. Cadei holds a conversation, edits writing, writes and debugs code, reasons through complex problems, reads documents or images, and transcribes audio. Pick a task mode or leave Auto select on.</p>
+          <p>It runs on both the web and Android, keeping the same interface whether you are at a desk or on your phone.</p>
+          <ul class="inline-meta" aria-label="Supported modes">
+            <li>Conversation</li>
+            <li>Writing</li>
+            <li>Coding</li>
+            <li>Reasoning</li>
+            <li>Images</li>
+            <li>Documents</li>
+            <li>Transcription</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cadei-capabilities" id="capabilities" aria-labelledby="cadei-features-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-label">02 &mdash; Capabilities</p>
+          <h2 id="cadei-features-title">Built for everyday tasks.</h2>
+          <p class="section-sub">Six focused modes, or let Auto select route the request for you.</p>
+        </div>
+
+        <div class="capability-grid">
+          <article class="capability-item reveal" style="--delay: 0ms">
+            <div class="capability-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-5.5A8 8 0 1 1 21 12Z" /></svg>
+              <h3>Talk it through</h3>
+            </div>
+            <p>Bring a question, an early idea, or a decision you are weighing. Cadei keeps the exchange direct and practical.</p>
+            <span class="capability-mode">General Assistant</span>
+          </article>
+
+          <article class="capability-item reveal" style="--delay: 50ms">
+            <div class="capability-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5 4 4M4 20l4.5-1 10-10a2.8 2.8 0 0 0-4-4l-10 10L4 20Z" /></svg>
+              <h3>Write and refine</h3>
+            </div>
+            <p>Draft emails, tighten prose, summarize long text, or adjust tone without losing your own voice.</p>
+            <span class="capability-mode">Writing &amp; Analysis</span>
+          </article>
+
+          <article class="capability-item reveal" style="--delay: 100ms">
+            <div class="capability-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16" /></svg>
+              <h3>Build with code</h3>
+            </div>
+            <p>Plan features, trace stubborn bugs, or review architecture. Describe what you need or paste code directly.</p>
+            <span class="capability-mode">Coding &amp; Daily Agent</span>
+          </article>
+
+          <article class="capability-item reveal" style="--delay: 150ms">
+            <div class="capability-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4m0 10v4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8M3 12h4m10 0h4M4.9 19.1l2.8-2.8m8.6-8.6 2.8-2.8" /></svg>
+              <h3>Reason it out</h3>
+            </div>
+            <p>Break multi-step problems into structured parts, compare trade-offs, and check assumptions before acting.</p>
+            <span class="capability-mode">Advanced Reasoning</span>
+          </article>
+
+          <article class="capability-item reveal" style="--delay: 200ms">
+            <div class="capability-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3Zm7 0v4h4" /><path d="m10 14 2 2 4-4" /></svg>
+              <h3>Read and inspect</h3>
+            </div>
+            <p>Attach documents or images and ask targeted questions to extract key details quickly.</p>
+            <span class="capability-mode">Images &amp; Documents</span>
+          </article>
+
+          <article class="capability-item reveal" style="--delay: 250ms">
+            <div class="capability-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+              <h3>Listen and transcribe</h3>
+            </div>
+            <p>Convert spoken recordings into clean, readable text for notes, interviews, and quick voice drafts.</p>
+            <span class="capability-mode">Transcription</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cadei-how" id="workflow" aria-labelledby="cadei-how-title">
+      <div class="container split-grid">
+        <div class="split-aside reveal">
+          <p class="section-label">03 &mdash; Workflow</p>
+          <h2 id="cadei-how-title">Open. Ask.<br />Keep going.</h2>
+          <p class="section-sub">No complicated setup or prompt templates. Cadei is ready from the first message.</p>
+        </div>
+
+        <ol class="cadei-steps">
+          <li class="cadei-step reveal" style="--delay: 0ms">
+            <span class="cadei-step-number" aria-hidden="true">01</span>
+            <div>
+              <h3>Open Cadei</h3>
+              <p>Launch the web app in any modern browser, or install the Android app from the official release.</p>
+            </div>
+          </li>
+          <li class="cadei-step reveal" style="--delay: 50ms">
+            <span class="cadei-step-number" aria-hidden="true">02</span>
+            <div>
+              <h3>Start with a task</h3>
+              <p>Choose a mode for writing, coding, reasoning, files, or audio &mdash; or leave Auto select enabled.</p>
+            </div>
+          </li>
+          <li class="cadei-step reveal" style="--delay: 100ms">
+            <span class="cadei-step-number" aria-hidden="true">03</span>
+            <div>
+              <h3>Continue the thread</h3>
+              <p>Attach files, iterate on the output, and return to the same conversation across devices when signed in.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section cadei-privacy" id="privacy" aria-labelledby="cadei-privacy-title">
+      <div class="container split-grid">
+        <div class="split-aside reveal">
+          <p class="section-label">04 &mdash; Privacy</p>
+          <h2 id="cadei-privacy-title">Your chats stay yours.</h2>
+          <p class="section-sub">You choose whether conversations are temporary or synced across your devices.</p>
+          <p class="cadei-disclaimer">Cadei can make mistakes. Verify important answers against a trusted source.</p>
+        </div>
+
+        <ul class="cadei-privacy-list">
+          <li class="reveal" style="--delay: 0ms">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+            <div>
+              <strong>Guest mode</strong>
+              <p>Use Cadei on the web without an account. Guest threads are temporary and clear on refresh.</p>
+            </div>
+          </li>
+          <li class="reveal" style="--delay: 50ms">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+            <div>
+              <strong>Sync when signed in</strong>
+              <p>Sign in to save your history and continue the same conversation between web and Android.</p>
+            </div>
+          </li>
+          <li class="reveal" style="--delay: 100ms">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+            <div>
+              <strong>On-device copy</strong>
+              <p>Signed-in chats keep a local copy for offline access. Clearing browser data removes that copy.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cadei-cta-section" id="get-cadei" aria-labelledby="cadei-cta-title">
+      <div class="container cadei-cta-grid reveal">
+        <div class="cadei-cta-copy">
+          <p class="section-label">05 &mdash; Get started</p>
+          <h2 id="cadei-cta-title">Start using Cadei.</h2>
+          <p>Open Cadei in your browser or install the latest official Android APK.</p>
+        </div>
+        <div class="cadei-cta-actions">
+          <div class="cadei-cta-buttons">
+            <a class="button button-primary" href="https://cadenceaofficial.github.io/Cadencea-Artificial-Intelligence/" target="_blank" rel="noopener noreferrer">
+              Try Web
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+            </a>
+            <a class="button button-secondary" href="https://github.com/CadenceaOfficial/Cadencea-Artificial-Intelligence/releases/latest/download/Cadei.apk" rel="noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" /></svg>
+              Download for Android
+            </a>
+          </div>
+          <span class="cadei-cta-note">Latest APK from Cadencea&rsquo;s official GitHub releases</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Cadencea</p>
+      <p>Cadei &mdash; made with care.</p>
+      <a href="index.html"><span aria-hidden="true">&larr;</span> Back to Cadencea</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

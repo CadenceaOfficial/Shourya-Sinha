@@ -18,11 +18,11 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 
   <noscript>
-    <style>.reveal { opacity: 1 !important; transform: none !important; }</style>
+    <style>.reveal, [data-hero-stagger] { opacity: 1 !important; transform: none !important; }</style>
   </noscript>
 </head>
 <body>
@@ -40,6 +40,7 @@
         <li><a href="#interests">Interests</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li class="nav-indicator" aria-hidden="true"></li>
       </ul>
 
       <div class="nav-actions">
@@ -54,33 +55,34 @@
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="container hero-inner">
-        <h1 id="hero-title">Cadencea makes<br />room for <em>good ideas.</em></h1>
-        <p class="hero-copy">Thoughtful digital products and small experiments, made with care.</p>
-        <div class="hero-actions">
-          <a class="button button-dark" href="#work">
+        <p class="eyebrow" data-hero-stagger style="--stagger: 0">Independent Studio</p>
+        <h1 id="hero-title" data-hero-stagger style="--stagger: 1">Cadencea makes room for good ideas.</h1>
+        <p class="hero-copy" data-hero-stagger style="--stagger: 2">Thoughtful digital products and small experiments, built with care by Shourya Sinha.</p>
+        <div class="hero-actions" data-hero-stagger style="--stagger: 3">
+          <a class="button button-primary" href="#work">
             View our products
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
           </a>
-          <a class="button button-light" href="#contact">Contact</a>
+          <a class="button button-secondary" href="#contact">Contact</a>
         </div>
-        <div class="hero-image-slot">
+        <figure class="hero-media" data-hero-stagger style="--stagger: 4">
           <img class="hero-image" src="cadencea-banner.png" alt="Cadencea's green minimalist logo on a pale green background" fetchpriority="high" />
-        </div>
+        </figure>
       </div>
     </section>
 
     <section class="section about-section" id="about" aria-labelledby="about-title">
-      <div class="container about-grid">
-        <div>
-          <p class="section-label"><span>01</span> About</p>
-          <h2 id="about-title">A Little About<br /><em>Shourya...</em></h2>
+      <div class="container split-grid">
+        <div class="split-aside reveal">
+          <p class="section-label">01 &mdash; About</p>
+          <h2 id="about-title">A little about Shourya.</h2>
         </div>
-        <div class="section-copy">
-          <p class="lead">I&rsquo;m Shourya Sinha, a vibe coder who cares about how things feel.</p>
-          <p>Honestly, I love cats and minimalist website designs. Pretty simple, isn&rsquo;t it? It is—and every project I make will look minimal and classy, because I&rsquo;m classy. :)</p>
-          <ul class="interest-tags" aria-label="Things I enjoy">
+        <div class="section-copy reveal" style="--delay: 50ms">
+          <p class="lead">I&rsquo;m Shourya Sinha, a builder who cares about how software feels.</p>
+          <p>I enjoy cats, music, and minimalist web design. Every project I ship aims for clarity, restraint, and a calm surface.</p>
+          <ul class="inline-meta" aria-label="Focus areas">
             <li>Minimal design</li>
-            <li>Vibe coding</li>
+            <li>Product building</li>
             <li>Music</li>
             <li>Cats</li>
           </ul>
@@ -90,31 +92,32 @@
 
     <section class="section interests-section" id="interests" aria-labelledby="interests-title">
       <div class="container">
-        <div class="section-heading">
-          <p class="section-label"><span>02</span> Interests</p>
-          <h2 id="interests-title">Off the <em>clock.</em></h2>
-          <p class="section-sub">The things I enjoy outside the build.</p>
+        <div class="section-header reveal">
+          <p class="section-label">02 &mdash; Interests</p>
+          <h2 id="interests-title">Off the clock.</h2>
+          <p class="section-sub">The things I spend time with outside the build.</p>
         </div>
-        <div class="interest-grid">
-          <article class="interest-item">
-            <span class="interest-index">01</span>
+
+        <div class="open-grid">
+          <article class="open-grid-item reveal" style="--delay: 0ms">
+            <span class="item-index">01</span>
             <h3>Music listening</h3>
             <p>Playlists for every mood, from quiet focus to late-night loops.</p>
           </article>
-          <article class="interest-item">
-            <span class="interest-index">02</span>
+          <article class="open-grid-item reveal" style="--delay: 50ms">
+            <span class="item-index">02</span>
             <h3>Coding</h3>
-            <p>Small experiments, new ideas, and making things just to see how they work.</p>
+            <p>Small experiments, new ideas, and building things to see how they work.</p>
           </article>
-          <article class="interest-item">
-            <span class="interest-index">03</span>
+          <article class="open-grid-item reveal" style="--delay: 100ms">
+            <span class="item-index">03</span>
             <h3>Cats</h3>
-            <p>Curious little personalities and the best kind of calm.</p>
+            <p>Curious little personalities and the best kind of quiet company.</p>
           </article>
-          <article class="interest-item">
-            <span class="interest-index">04</span>
+          <article class="open-grid-item reveal" style="--delay: 150ms">
+            <span class="item-index">04</span>
             <h3>Minimal design</h3>
-            <p>Simple details, thoughtful type, and a little room to breathe.</p>
+            <p>Clear hierarchy, thoughtful typography, and room to breathe.</p>
           </article>
         </div>
       </div>
@@ -122,13 +125,13 @@
 
     <section class="section work-section" id="work" aria-labelledby="work-title">
       <div class="container">
-        <div class="section-heading">
-          <p class="section-label"><span>03</span> Selected work</p>
-          <h2 id="work-title">Things We Had <em>Made...</em></h2>
-          <p class="section-sub">A few products, experiments, and ideas from Cadencea.</p>
+        <div class="section-header reveal">
+          <p class="section-label">03 &mdash; Selected work</p>
+          <h2 id="work-title">Things we&rsquo;ve built.</h2>
+          <p class="section-sub">Products and experiments from Cadencea.</p>
         </div>
 
-        <div class="work-panel">
+        <div class="table-wrap reveal" style="--delay: 50ms">
           <table class="work-table">
             <caption class="sr-only">Cadencea projects and experiments</caption>
             <thead>
@@ -142,73 +145,68 @@
             </thead>
             <tbody>
               <tr>
-                <td class="project-cell" data-label="Project"><span class="project-dot dot-iris" aria-hidden="true"></span><a href="https://cadenceaofficial.github.io/Shourya-Sinha/" target="_blank" rel="noopener noreferrer">Cadencea</a></td>
+                <td class="project-cell" data-label="Project">
+                  <a href="https://cadenceaofficial.github.io/Shourya-Sinha/" target="_blank" rel="noopener noreferrer">Cadencea</a>
+                </td>
                 <td data-label="Type">Route Platform</td>
-                <td data-label="Stack">HTML · CSS · Java</td>
-                <td data-label="Year">2026</td>
-                <td class="cell-arrow"><a class="row-arrow" href="https://cadenceaofficial.github.io/Shourya-Sinha/" target="_blank" rel="noopener noreferrer" aria-label="Open Cadencea project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a></td>
+                <td data-label="Stack">HTML &middot; CSS &middot; Java</td>
+                <td data-label="Year" class="num">2026</td>
+                <td class="cell-arrow">
+                  <a class="row-arrow" href="https://cadenceaofficial.github.io/Shourya-Sinha/" target="_blank" rel="noopener noreferrer" aria-label="Open Cadencea project">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+                  </a>
+                </td>
               </tr>
               <tr>
-                <td class="project-cell" data-label="Project"><span class="project-dot dot-mint" aria-hidden="true"></span><a href="https://cadenceaofficial.github.io/Cadencea-Artificial-Intelligence/" target="_blank" rel="noopener noreferrer">Cadei</a></td>
+                <td class="project-cell" data-label="Project">
+                  <a href="cadei.html">Cadei</a>
+                </td>
                 <td data-label="Type">Personal AI Assistant</td>
-                <td data-label="Stack">Python · Java</td>
-                <td data-label="Year">2025</td>
-                <td class="cell-arrow"><a class="row-arrow" href="https://cadenceaofficial.github.io/Cadencea-Artificial-Intelligence/" target="_blank" rel="noopener noreferrer" aria-label="Open Cadei project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a></td>
-              </tr>
-              <tr>
-                <td class="project-cell" data-label="Project"><span class="project-dot dot-peach" aria-hidden="true"></span><span class="project-name">A Good Surprise</span></td>
-                <td data-label="Type">In progress</td>
-                <td data-label="Stack">In progress</td>
-                <td data-label="Year">Soon</td>
-                <td class="cell-arrow"></td>
-              </tr>
-              <tr>
-                <td class="project-cell" data-label="Project"><span class="project-dot dot-butter" aria-hidden="true"></span><span class="project-name">A God Surprise</span></td>
-                <td data-label="Type">In progress</td>
-                <td data-label="Stack">In progress</td>
-                <td data-label="Year">Soon</td>
-                <td class="cell-arrow"></td>
-              </tr>
-              <tr>
-                <td class="project-cell" data-label="Project"><span class="project-dot dot-sky" aria-hidden="true"></span><span class="project-name">A Good Surprise</span></td>
-                <td data-label="Type">In progress</td>
-                <td data-label="Stack">In progress</td>
-                <td data-label="Year">Soon</td>
-                <td class="cell-arrow"></td>
-              </tr>
-              <tr>
-                <td class="project-cell" data-label="Project"><span class="project-dot dot-rose" aria-hidden="true"></span><span class="project-name">A Good Surprise</span></td>
-                <td data-label="Type">In progress</td>
-                <td data-label="Stack">In progress</td>
-                <td data-label="Year">Soon</td>
-                <td class="cell-arrow"></td>
+                <td data-label="Stack">Python &middot; Java</td>
+                <td data-label="Year" class="num">2025</td>
+                <td class="cell-arrow">
+                  <a class="row-arrow" href="cadei.html" aria-label="Learn about Cadei">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+                  </a>
+                </td>
               </tr>
             </tbody>
           </table>
+          <p class="table-footnote">Additional experiments are currently in progress.</p>
         </div>
       </div>
     </section>
 
     <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="contact-panel">
-          <p class="section-label"><span>04</span> Contact</p>
-          <h2 id="contact-title">Have an idea?<br /><em>Let&rsquo;s talk.</em></h2>
-          <p class="contact-copy">Tell me what you&rsquo;re dreaming up — a site, a product, or a small idea that needs a home.</p>
-          <a class="email-link" href="mailto:shouryasinha.ai@gmail.com">shouryasinha.ai@gmail.com</a>
+      <div class="container split-grid">
+        <div class="split-aside reveal">
+          <p class="section-label">04 &mdash; Contact</p>
+          <h2 id="contact-title">Have an idea? Let&rsquo;s talk.</h2>
+          <p class="section-sub">Tell me what you&rsquo;re building &mdash; a site, a tool, or a small idea that needs a home.</p>
+        </div>
 
-          <div class="user-info-bar">
-            <span class="user-mark" aria-hidden="true">SS</span>
-            <span class="user-details"><strong>Shourya Sinha</strong><small>Vibe coder · Cadencea</small></span>
-            <a class="info-email" href="mailto:shouryasinha.ai@gmail.com">Email me <span aria-hidden="true">↗</span></a>
-            <button class="copy-email" type="button" data-copy-email>Copy</button>
+        <div class="contact-details reveal" style="--delay: 50ms">
+          <div class="contact-row">
+            <span class="contact-key">Email</span>
+            <div class="contact-value-group">
+              <a class="email-link" href="mailto:shouryasinha.ai@gmail.com">shouryasinha.ai@gmail.com</a>
+              <button class="copy-email" type="button" data-copy-email>Copy</button>
+            </div>
           </div>
 
-          <ul class="social-links" aria-label="Social links">
-            <li><a href="https://github.com/CadenceaOfficial" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
-            <li><a href="https://www.linkedin.com/in/shourya-s-6824bb452/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
-            <li><a href="https://x.com/iamshourya_monu" target="_blank" rel="noopener noreferrer">X ↗</a></li>
-          </ul>
+          <div class="contact-row">
+            <span class="contact-key">Maker</span>
+            <span class="contact-value">Shourya Sinha &middot; Cadencea</span>
+          </div>
+
+          <div class="contact-row">
+            <span class="contact-key">Links</span>
+            <ul class="social-links" aria-label="Social links">
+              <li><a href="https://github.com/CadenceaOfficial" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></li>
+              <li><a href="https://www.linkedin.com/in/shourya-s-6824bb452/" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a></li>
+              <li><a href="https://x.com/iamshourya_monu" target="_blank" rel="noopener noreferrer">X &nearr;</a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -218,16 +216,16 @@
     <div class="container footer-inner">
       <p>&copy; <span id="year">2026</span> Cadencea</p>
       <p>Thoughtful things, made with care.</p>
-      <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
+      <a href="#home">Back to top <span aria-hidden="true">&uarr;</span></a>
     </div>
   </footer>
 
   <dialog class="install-dialog" id="install-dialog" aria-labelledby="install-title">
-    <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
-    <p class="section-label">Cadencea for your device</p>
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Close">&times;</button>
+    <p class="section-label">Install app</p>
     <h2 id="install-title">Take Cadencea with you.</h2>
-    <p data-install-help>Open your browser menu and choose “Install app” or “Add to Home Screen” to save Cadencea on this device.</p>
-    <button class="button button-dark" type="button" data-close-dialog>Got it</button>
+    <p data-install-help>Open your browser menu and choose &ldquo;Install app&rdquo; or &ldquo;Add to Home Screen&rdquo; to save Cadencea on this device.</p>
+    <button class="button button-primary" type="button" data-close-dialog>Got it</button>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

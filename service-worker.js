@@ -1,8 +1,10 @@
-const CACHE_NAME = 'cadencea-web-v5';
+const CACHE_NAME = 'cadencea-web-v7';
 const APP_FILES = [
   './',
   './index.html',
+  './cadei.html',
   './style.css',
+  './cadei.css',
   './script.js',
   './manifest.json',
   './cadencea-banner.png',
@@ -42,7 +44,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           return response;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(request).then((cached) => cached || caches.match('./index.html')))
     );
     return;
   }
