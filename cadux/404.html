@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Page not found — Cadux</title>
+  <meta name="description" content="This page went quiet. Head back to Cadux." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0C0C0C" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <script src="js/head.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="error-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Cadux home">
+        <img class="brand-logo-image" src="assets/cadux-logo.png" alt="Cadux logo" />
+      </a>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+          <svg class="icon theme-icon theme-icon--sun" aria-hidden="true"><use href="assets/icons.svg#i-sun"></use></svg>
+          <svg class="icon theme-icon theme-icon--moon" aria-hidden="true"><use href="assets/icons.svg#i-moon"></use></svg>
+        </button>
+        <a class="btn btn--primary btn--sm" href="./">Back to Cadux</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="error-main" id="main">
+    <span class="error-ghost" aria-hidden="true">404</span>
+    <div class="error-content reveal">
+      <p class="eyebrow">Error 404</p>
+      <h1>This page went <em>quiet.</em></h1>
+      <p>The link you followed doesn't lead to a Cadux page.</p>
+      <div class="error-actions">
+        <a class="btn btn--primary" href="./">Back to Cadux <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+        <a class="btn btn--ghost" href="https://github.com/CadenceaOfficial/cadux/issues/new" target="_blank" rel="noopener">Report a broken link <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="error-footer">
+    © <span data-year>2026</span> Cadux · <a href="./">Home</a> · <a href="https://github.com/CadenceaOfficial/cadux" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
