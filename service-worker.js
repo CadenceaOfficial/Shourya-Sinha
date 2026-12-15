@@ -1,13 +1,16 @@
-const CACHE_NAME = 'cadencea-web-v8';
+const CACHE_NAME = 'cadencea-web-v16';
 const APP_FILES = [
   './',
   './index.html',
   './cadei.html',
+  './home.css',
   './style.css',
   './cadei.css',
   './script.js',
+  './artwork.js',
   './manifest.json',
   './cadencea-banner.png',
+  './cadencea-logo-hero-transparent.png',
   './cadencea-32.png',
   './cadencea-180.png',
   './cadencea-192.png',

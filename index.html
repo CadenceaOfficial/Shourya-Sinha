@@ -8,6 +8,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Cadencea — Thoughtful things, made with care" />
   <meta property="og:description" content="A home for thoughtful digital products and small experiments." />
+  <meta property="og:image" content="https://cadencea.run.place/cadencea-banner.png" />
+  <meta property="og:image:alt" content="Cadencea — thoughtful things, made with care." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Cadencea" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -16,16 +18,14 @@
   <link rel="icon" type="image/png" sizes="32x32" href="cadencea-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="cadencea-180.png" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="home.css" />
 
   <noscript>
-    <style>.reveal, [data-hero-stagger] { opacity: 1 !important; transform: none !important; }</style>
+    <style>.reveal { opacity: 1 !important; transform: none !important; }</style>
   </noscript>
 </head>
 <body>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header" id="site-header">
@@ -44,7 +44,10 @@
       </ul>
 
       <div class="nav-actions">
-        <button class="install-btn" type="button" data-install>Download for Web</button>
+        <button class="install-btn" type="button" data-install aria-label="Download for Web">
+          <span class="install-label-full">Download for Web</span>
+          <span class="install-label-short" aria-hidden="true">Download</span>
+        </button>
         <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
           <span></span><span></span>
         </button>
@@ -53,34 +56,42 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="container hero-inner">
-        <p class="eyebrow" data-hero-stagger style="--stagger: 0">Independent Studio</p>
-        <h1 id="hero-title" data-hero-stagger style="--stagger: 1">Cadencea makes room for good ideas.</h1>
-        <p class="hero-copy" data-hero-stagger style="--stagger: 2">Thoughtful digital products and small experiments, built with care by Shourya Sinha.</p>
-        <div class="hero-actions" data-hero-stagger style="--stagger: 3">
-          <a class="button button-primary" href="#work">
-            View our products
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
-          </a>
-          <a class="button button-secondary" href="#contact">Contact</a>
-        </div>
-        <figure class="hero-media" data-hero-stagger style="--stagger: 4">
-          <img class="hero-image" src="cadencea-banner.png" alt="Cadencea's green minimalist logo on a pale green background" fetchpriority="high" />
+    <!-- Hero -->
+    <section class="hero" id="home" data-hero-art aria-labelledby="hero-title">
+      <canvas class="hero-art" id="hero-canvas" width="1600" height="900" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <figure class="hero-logo">
+          <img class="logo-image" src="cadencea-logo-hero-transparent.png" alt="Cadencea logo" width="889" height="695" fetchpriority="high" />
         </figure>
+
+        <div class="hero-content">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Independent Studio</p>
+          <h1 id="hero-title">Cadencea makes room for good ideas.</h1>
+          <p class="hero-copy">Thoughtful digital products and small experiments, built with care by Shourya Sinha.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">
+              View our products
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+            </a>
+            <a class="button button-secondary" href="#contact">Contact</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section about-section" id="about" aria-labelledby="about-title">
-      <div class="container split-grid">
-        <div class="split-aside reveal">
+    <!-- About -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="section-aside reveal">
           <p class="section-label">01 &mdash; About</p>
-          <h2 id="about-title">A little about Shourya.</h2>
         </div>
-        <div class="section-copy reveal" style="--delay: 50ms">
-          <p class="lead">I&rsquo;m Shourya Sinha, a builder who cares about how software feels.</p>
-          <p>I enjoy cats, music, and minimalist web design. Every project I ship aims for clarity, restraint, and a calm surface.</p>
-          <ul class="inline-meta" aria-label="Focus areas">
+
+        <div class="about-copy">
+          <h2 id="about-title" class="reveal">A little about Shourya.</h2>
+          <p class="lead reveal" style="--delay: 60ms">I&rsquo;m Shourya Sinha, a builder who cares about how software feels.</p>
+          <p class="reveal" style="--delay: 120ms">I enjoy cats, music, and minimalist web design. Every project I ship aims for clarity, restraint, and a calm surface.</p>
+          <ul class="focus-list reveal" style="--delay: 180ms" aria-label="Focus areas">
             <li>Minimal design</li>
             <li>Product building</li>
             <li>Music</li>
@@ -90,31 +101,34 @@
       </div>
     </section>
 
-    <section class="section interests-section" id="interests" aria-labelledby="interests-title">
+    <!-- Interests -->
+    <section class="section interests" id="interests" aria-labelledby="interests-title">
       <div class="container">
-        <div class="section-header reveal">
-          <p class="section-label">02 &mdash; Interests</p>
-          <h2 id="interests-title">Off the clock.</h2>
+        <div class="section-head">
+          <div>
+            <p class="section-label">02 &mdash; Interests</p>
+            <h2 id="interests-title">Off the clock.</h2>
+          </div>
           <p class="section-sub">The things I spend time with outside the build.</p>
         </div>
 
-        <div class="open-grid">
-          <article class="open-grid-item reveal" style="--delay: 0ms">
+        <div class="interest-grid">
+          <article class="interest reveal" style="--delay: 0ms">
             <span class="item-index">01</span>
             <h3>Music listening</h3>
             <p>Playlists for every mood, from quiet focus to late-night loops.</p>
           </article>
-          <article class="open-grid-item reveal" style="--delay: 50ms">
+          <article class="interest reveal" style="--delay: 60ms">
             <span class="item-index">02</span>
             <h3>Coding</h3>
             <p>Small experiments, new ideas, and building things to see how they work.</p>
           </article>
-          <article class="open-grid-item reveal" style="--delay: 100ms">
+          <article class="interest reveal" style="--delay: 120ms">
             <span class="item-index">03</span>
             <h3>Cats</h3>
             <p>Curious little personalities and the best kind of quiet company.</p>
           </article>
-          <article class="open-grid-item reveal" style="--delay: 150ms">
+          <article class="interest reveal" style="--delay: 180ms">
             <span class="item-index">04</span>
             <h3>Minimal design</h3>
             <p>Clear hierarchy, thoughtful typography, and room to breathe.</p>
@@ -123,108 +137,122 @@
       </div>
     </section>
 
-    <section class="section work-section" id="work" aria-labelledby="work-title">
+    <!-- Selected work -->
+    <section class="section work" id="work" data-work-art aria-labelledby="work-title">
+      <canvas class="work-art" id="work-canvas" width="1600" height="900" aria-hidden="true">
+        A generative artwork of pale currents flowing around an organic aperture.
+      </canvas>
+
       <div class="container">
-        <div class="section-header reveal">
-          <p class="section-label">03 &mdash; Selected work</p>
-          <h2 id="work-title">Things we&rsquo;ve built.</h2>
+        <div class="section-head">
+          <div>
+            <p class="section-label">03 &mdash; Selected work</p>
+            <h2 id="work-title">Things we&rsquo;ve built.</h2>
+          </div>
           <p class="section-sub">Products and experiments from Cadencea.</p>
         </div>
 
-        <div class="table-wrap reveal" style="--delay: 50ms">
-          <table class="work-table">
-            <caption class="sr-only">Cadencea projects and experiments</caption>
-            <thead>
-              <tr>
-                <th scope="col">Project</th>
-                <th scope="col">Type</th>
-                <th scope="col">Stack</th>
-                <th scope="col">Year</th>
-                <th scope="col"><span class="sr-only">Link</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="project-cell" data-label="Project">
-                  <a href="https://cadenceaofficial.github.io/Shourya-Sinha/" target="_blank" rel="noopener noreferrer">Cadencea</a>
-                </td>
-                <td data-label="Type">Route Platform</td>
-                <td data-label="Stack">HTML &middot; CSS &middot; Java</td>
-                <td data-label="Year" class="num">2026</td>
-                <td class="cell-arrow">
-                  <a class="row-arrow" href="https://cadenceaofficial.github.io/Shourya-Sinha/" target="_blank" rel="noopener noreferrer" aria-label="Open Cadencea project">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
-                  </a>
-                </td>
-              </tr>
-              <tr>
-                <td class="project-cell" data-label="Project">
-                  <a href="cadei.html">Cadei</a>
-                </td>
-                <td data-label="Type">Personal AI Assistant</td>
-                <td data-label="Stack">Python &middot; Java</td>
-                <td data-label="Year" class="num">2025</td>
-                <td class="cell-arrow">
-                  <a class="row-arrow" href="cadei.html" aria-label="Learn about Cadei">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
-                  </a>
-                </td>
-              </tr>
-              <tr>
-                <td class="project-cell" data-label="Project">
-                  <a href="https://cadenceaofficial.github.io/homeping-pages/" target="_blank" rel="noopener noreferrer">Cadify</a>
-                </td>
-                <td data-label="Type">Home Check-in App</td>
-                <td data-label="Stack">HTML &middot; CSS &middot; JS</td>
-                <td data-label="Year" class="num">2026</td>
-                <td class="cell-arrow">
-                  <a class="row-arrow" href="https://cadenceaofficial.github.io/homeping-pages/" target="_blank" rel="noopener noreferrer" aria-label="Open Cadify project">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
-                  </a>
-                </td>
-              </tr>
-              <tr>
-                <td class="project-cell" data-label="Project">
-                  <a href="https://cadenceaofficial.github.io/Cadencea/" target="_blank" rel="noopener noreferrer">Cadencea Games</a>
-                </td>
-                <td data-label="Type">Browser Games</td>
-                <td data-label="Stack">HTML &middot; CSS &middot; JS</td>
-                <td data-label="Year" class="num">2026</td>
-                <td class="cell-arrow">
-                  <a class="row-arrow" href="https://cadenceaofficial.github.io/Cadencea/" target="_blank" rel="noopener noreferrer" aria-label="Open Cadencea Games project">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
-                  </a>
-                </td>
-              </tr>
-              <tr>
-                <td class="project-cell" data-label="Project">
-                  <a href="cadux/">Cadux</a>
-                </td>
-                <td data-label="Type">Messanger Application</td>
-                <td data-label="Stack">HTML &middot; CSS &middot; JS</td>
-                <td data-label="Year" class="num">2027</td>
-                <td class="cell-arrow">
-                  <a class="row-arrow" href="cadux/" aria-label="Open Cadux project">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
-                  </a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="table-footnote">Additional experiments are currently in progress.</p>
-        </div>
+        <ul class="project-list" aria-label="Cadencea projects and experiments">
+          <li class="reveal">
+            <a class="project-link" href="https://cadenceaofficial.github.io/Shourya-Sinha/" target="_blank" rel="noopener noreferrer">
+              <span class="project-index" aria-hidden="true">01</span>
+              <span class="project-main">
+                <span class="project-name">Cadencea</span>
+                <span class="project-type"><span class="sr-only">Type: </span>Route Platform</span>
+              </span>
+              <span class="project-meta">
+                <span class="project-stack"><span class="sr-only">Stack: </span>HTML &middot; CSS &middot; Java</span>
+                <span class="project-year"><span class="sr-only">Year: </span>2026</span>
+              </span>
+              <span class="project-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              </span>
+            </a>
+          </li>
+
+          <li class="reveal" style="--delay: 50ms">
+            <a class="project-link" href="https://cadenceaofficial.github.io/Cadencea-Artificial-Intelligence/" target="_blank" rel="noopener noreferrer">
+              <span class="project-index" aria-hidden="true">02</span>
+              <span class="project-main">
+                <span class="project-name">Cadei</span>
+                <span class="project-type"><span class="sr-only">Type: </span>Personal AI Assistant</span>
+              </span>
+              <span class="project-meta">
+                <span class="project-stack"><span class="sr-only">Stack: </span>Python &middot; Java</span>
+                <span class="project-year"><span class="sr-only">Year: </span>2025</span>
+              </span>
+              <span class="project-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              </span>
+            </a>
+          </li>
+
+          <li class="reveal" style="--delay: 100ms">
+            <a class="project-link" href="https://cadenceaofficial.github.io/homeping-pages/" target="_blank" rel="noopener noreferrer">
+              <span class="project-index" aria-hidden="true">03</span>
+              <span class="project-main">
+                <span class="project-name">Cadify</span>
+                <span class="project-type"><span class="sr-only">Type: </span>Home Check-in App</span>
+              </span>
+              <span class="project-meta">
+                <span class="project-stack"><span class="sr-only">Stack: </span>HTML &middot; CSS &middot; JS</span>
+                <span class="project-year"><span class="sr-only">Year: </span>2026</span>
+              </span>
+              <span class="project-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              </span>
+            </a>
+          </li>
+
+          <li class="reveal" style="--delay: 150ms">
+            <a class="project-link" href="https://cadenceaofficial.github.io/Cadencea/" target="_blank" rel="noopener noreferrer">
+              <span class="project-index" aria-hidden="true">04</span>
+              <span class="project-main">
+                <span class="project-name">Cadencea Games</span>
+                <span class="project-type"><span class="sr-only">Type: </span>Browser Games</span>
+              </span>
+              <span class="project-meta">
+                <span class="project-stack"><span class="sr-only">Stack: </span>HTML &middot; CSS &middot; JS</span>
+                <span class="project-year"><span class="sr-only">Year: </span>2026</span>
+              </span>
+              <span class="project-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              </span>
+            </a>
+          </li>
+
+          <li class="reveal" style="--delay: 200ms">
+            <a class="project-link" href="https://cadenceaofficial.github.io/cadux/" target="_blank" rel="noopener noreferrer">
+              <span class="project-index" aria-hidden="true">05</span>
+              <span class="project-main">
+                <span class="project-name">Cadux</span>
+                <span class="project-type"><span class="sr-only">Type: </span>Messanger Application</span>
+              </span>
+              <span class="project-meta">
+                <span class="project-stack"><span class="sr-only">Stack: </span>HTML &middot; CSS &middot; JS</span>
+                <span class="project-year"><span class="sr-only">Year: </span>2027</span>
+              </span>
+              <span class="project-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              </span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="table-footnote">Additional experiments are currently in progress.</p>
       </div>
     </section>
 
-    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="container split-grid">
-        <div class="split-aside reveal">
+    <!-- Contact -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-head">
           <p class="section-label">04 &mdash; Contact</p>
           <h2 id="contact-title">Have an idea? Let&rsquo;s talk.</h2>
           <p class="section-sub">Tell me what you&rsquo;re building &mdash; a site, a tool, or a small idea that needs a home.</p>
         </div>
 
-        <div class="contact-details reveal" style="--delay: 50ms">
+        <div class="contact-details reveal">
           <div class="contact-row">
             <span class="contact-key">Email</span>
             <div class="contact-value-group">
@@ -241,9 +269,9 @@
           <div class="contact-row">
             <span class="contact-key">Links</span>
             <ul class="social-links" aria-label="Social links">
-              <li><a href="https://github.com/CadenceaOfficial" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></li>
-              <li><a href="https://www.linkedin.com/in/shourya-s-6824bb452/" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a></li>
-              <li><a href="https://x.com/iamshourya_monu" target="_blank" rel="noopener noreferrer">X &nearr;</a></li>
+              <li><a href="https://github.com/CadenceaOfficial" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&nearr;</span></a></li>
+              <li><a href="https://www.linkedin.com/in/shourya-s-6824bb452/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&nearr;</span></a></li>
+              <li><a href="https://x.com/iamshourya_monu" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">&nearr;</span></a></li>
             </ul>
           </div>
         </div>
@@ -253,8 +281,27 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="footer-wordmark" href="#home">Cadencea</a>
+        <p>Thoughtful things, made with care.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#about">About</a>
+        <a href="#interests">Interests</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <ul class="footer-social" aria-label="Elsewhere">
+        <li><a href="https://github.com/CadenceaOfficial" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&nearr;</span></a></li>
+        <li><a href="https://www.linkedin.com/in/shourya-s-6824bb452/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&nearr;</span></a></li>
+        <li><a href="https://x.com/iamshourya_monu" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">&nearr;</span></a></li>
+      </ul>
+    </div>
+
+    <div class="container footer-bottom">
       <p>&copy; <span id="year">2026</span> Cadencea</p>
-      <p>Thoughtful things, made with care.</p>
       <a href="#home">Back to top <span aria-hidden="true">&uarr;</span></a>
     </div>
   </footer>
@@ -268,6 +315,8 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script src="script.js"></script>
+  <script src="artwork.js"></script>
 </body>
 </html>
