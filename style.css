@@ -34,11 +34,26 @@
 
 @font-face {
   font-family: "Rowdies";
-  src: url("Rowdies-Light.ttf") format("truetype"),
-       url("Rowdies-Regular.ttf") format("truetype"),
-       url("Rowdies-Bold.ttf") format("truetype");
-  font-weight: 300 400 700;
+  src: url("Rowdies-Light.ttf") format("truetype");
+  font-weight: 300;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rowdies";
+  src: url("Rowdies-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rowdies";
+  src: url("Rowdies-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
@@ -46,14 +61,23 @@
   src: url("ViaodaLibre-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: "Bodoni_Moda";
-  src: url("BodoniModa-VariableFont_opsz,wght.ttf") format("woff2 variable"),
-       url("BodoniModa-Italic-VariableFont_opsz,wght.ttf") format("woff2 variable");
+  src: url("BodoniModa-VariableFont_opsz,wght.ttf") format("truetype");
   font-weight: 200 900;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bodoni_Moda";
+  src: url("BodoniModa-Italic-VariableFont_opsz,wght-Italic.ttf") format("truetype");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
 }
 
 html {
