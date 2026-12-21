@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cadencea-web-v17';
+const CACHE_NAME = 'cadencea-web-v18';
 const APP_FILES = [
   './',
   './index.html',
