@@ -1,4 +1,4 @@
-"""Generate transparent, evenly padded Cadencea favicon and PWA icon assets."""
+"""Generate transparent white-mark, black-dot Cadencea favicon and icon assets."""
 
 from pathlib import Path
 from PIL import Image
@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent
 SOURCE_PATH = ROOT / "cadencea-logo-hero-transparent.png"
 FILL_RATIO = 0.86
 
-# Bounding boxes of the two interior white dots in the source 889x695 image.
+# Bounding boxes of the two interior dots in the source 889x695 image.
 LEFT_DOT_BOUNDS = (142, 299, 217, 374)
 RIGHT_DOT_BOUNDS = (573, 184, 647, 258)
 
@@ -17,8 +17,8 @@ def _in_bounds(x: int, y: int, bounds: tuple[int, int, int, int]) -> bool:
     return x0 <= x <= x1 and y0 <= y <= y1
 
 
-def load_clean_mark(source_path: Path) -> Image.Image:
-    """Crop the transparent logo tightly and remove white edge fringe on dark strokes."""
+def load_inverted_mark(source_path: Path) -> Image.Image:
+    """Crop the transparent logo, make outer mark/text white, and make inner dots black."""
     src = Image.open(source_path).convert("RGBA")
     bbox = src.getchannel("A").getbbox()
     if bbox is None:
@@ -29,8 +29,8 @@ def load_clean_mark(source_path: Path) -> Image.Image:
     width, height = cropped.size
     src_px = cropped.load()
 
-    cleaned = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-    dst_px = cleaned.load()
+    inverted = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    dst_px = inverted.load()
 
     for y in range(height):
         for x in range(width):
@@ -39,16 +39,17 @@ def load_clean_mark(source_path: Path) -> Image.Image:
                 continue
             gx, gy = x + ox, y + oy
             if _in_bounds(gx, gy, LEFT_DOT_BOUNDS) or _in_bounds(gx, gy, RIGHT_DOT_BOUNDS):
-                dst_px[x, y] = (r, g, b, a)
+                # Invert interior white dot + black arch rim -> black dot + white arch rim.
+                dst_px[x, y] = (255 - r, 255 - g, 255 - b, a)
                 continue
 
-            # Convert residual white anti-aliasing on black strokes into clean alpha.
+            # Convert dark outer stroke + residual white fringe into crisp white with clean alpha.
             lum = 0.299 * r + 0.587 * g + 0.114 * b
             new_a = max(0, min(255, int(round(a * (1.0 - lum / 255.0)))))
             if new_a > 0:
-                dst_px[x, y] = (0, 0, 0, new_a)
+                dst_px[x, y] = (255, 255, 255, new_a)
 
-    return cleaned
+    return inverted
 
 
 def render_square_icon(mark: Image.Image, size: int, fill_ratio: float = FILL_RATIO) -> Image.Image:
@@ -65,7 +66,7 @@ def render_square_icon(mark: Image.Image, size: int, fill_ratio: float = FILL_RA
 
 
 def main() -> None:
-    mark = load_clean_mark(SOURCE_PATH)
+    mark = load_inverted_mark(SOURCE_PATH)
 
     png_targets = {
         "cadencea-16.png": 16,
@@ -89,7 +90,7 @@ def main() -> None:
         sizes=[(16, 16), (32, 32), (48, 48)],
         append_images=[rendered[16], rendered[32]],
     )
-    print("Generated transparent Cadencea favicon assets successfully.")
+    print("Generated inverted white/black Cadencea favicon assets successfully.")
 
 
 if __name__ == "__main__":
